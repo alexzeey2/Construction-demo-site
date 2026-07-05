@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedrock & Beam — Construction, Built Right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0F2540;
+    --navy-deep: #0A1A2E;
+    --lines: #A9CBE0;
+    --paper: #EDE6D6;
+    --paper-dark: #E1D8C2;
+    --orange: #E8590C;
+    --concrete: #6B6459;
+    --charcoal: #1A1A18;
+    --white: #FCFAF5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 5%;
+    background:rgba(15,37,64,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(169,203,224,0.2);
+  }
+  .logo{color:var(--white);font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:0.02em;}
+  .logo span{color:var(--orange);}
+  .nav-links{display:flex;gap:36px;}
+  .nav-links a{color:var(--lines);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--orange);}
+  .nav-cta{
+    background:var(--orange);color:var(--white);padding:10px 20px;
+    font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;
+    border:none;cursor:pointer;
+  }
+  .nav-cta:hover{background:#c94a08;}
+  .mobile-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;}
+
+  /* ---------- Hero: blueprint elevation ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:var(--navy);
+    background-image:
+      linear-gradient(rgba(169,203,224,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(169,203,224,0.08) 1px, transparent 1px);
+    background-size:40px 40px;
+    display:flex;align-items:center;
+    padding:120px 5% 80px;
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;width:100%;max-width:1300px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    color:var(--orange);font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;
+    margin-bottom:18px;font-weight:500;
+  }
+  .hero h1{
+    color:var(--white);font-size:clamp(2.6rem,5.5vw,4.6rem);line-height:1.02;margin-bottom:24px;
+  }
+  .hero h1 em{color:var(--orange);font-style:normal;}
+  .hero p{
+    color:var(--lines);font-size:1.05rem;line-height:1.65;max-width:480px;margin-bottom:34px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--orange);color:var(--white);padding:16px 30px;font-weight:600;
+    font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;border:none;cursor:pointer;
+    transition:transform .15s, background .2s;
+  }
+  .btn-primary:hover{background:#c94a08;transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(169,203,224,0.5);color:var(--white);padding:16px 30px;font-weight:600;
+    font-size:0.9rem;text-transform:uppercase;letter-spacing:0.06em;background:none;cursor:pointer;
+    transition:border-color .2s, color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+
+  /* blueprint building illustration (SVG) */
+  .blueprint-svg{width:100%;height:auto;}
+  .blueprint-svg .draw{
+    fill:none;stroke:var(--lines);stroke-width:1.4;
+    stroke-dasharray:2000;stroke-dashoffset:2000;
+    animation:draw 2.8s ease forwards;
+  }
+  .blueprint-svg .draw2{animation-delay:.4s;}
+  .blueprint-svg .draw3{animation-delay:.8s;}
+  .blueprint-svg .dim{stroke:var(--orange);stroke-width:1;opacity:0.85;}
+  .blueprint-svg text{fill:var(--lines);font-family:'JetBrains Mono',monospace;font-size:9px;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  .scroll-cue{
+    position:absolute;bottom:26px;left:5%;color:var(--lines);font-size:0.72rem;
+    letter-spacing:0.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px;
+    z-index:2;
+  }
+  .scroll-cue::after{content:"";width:1px;height:28px;background:var(--orange);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ---------- Dimension divider ---------- */
+  .dim-divider{
+    display:flex;align-items:center;gap:12px;padding:0 5%;
+    color:var(--concrete);
+  }
+  .dim-divider .line{flex:1;height:1px;background:var(--concrete);opacity:0.35;position:relative;}
+  .dim-divider .line::before,.dim-divider .line::after{
+    content:"";position:absolute;top:-4px;width:1px;height:9px;background:var(--concrete);opacity:0.6;
+  }
+  .dim-divider .line::before{left:0;}
+  .dim-divider .line::after{right:0;}
+  .dim-divider span{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;white-space:nowrap;}
+
+  section{padding:100px 5%;max-width:1300px;margin:0 auto;}
+
+  /* ---------- Site plan / services ---------- */
+  .plan-head{max-width:640px;margin-bottom:60px;}
+  .plan-head .eyebrow{color:var(--orange);}
+  .plan-head h2{font-size:clamp(1.9rem,3.5vw,2.8rem);margin-bottom:16px;color:var(--charcoal);}
+  .plan-head p{color:var(--concrete);font-size:1.02rem;line-height:1.6;}
+
+  .site-plan{
+    position:relative;
+    background:var(--paper-dark);
+    border:1px solid rgba(26,26,24,0.15);
+    padding:50px;
+    background-image:
+      linear-gradient(rgba(107,100,89,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(107,100,89,0.12) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(26,26,24,0.15);}
+  .plot{
+    background:var(--paper-dark);padding:34px 28px;cursor:pointer;
+    transition:background .25s;position:relative;
+  }
+  .plot:hover{background:var(--paper);}
+  .plot .num{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--orange);letter-spacing:0.05em;}
+  .plot h3{font-size:1.2rem;margin:14px 0 10px;color:var(--charcoal);}
+  .plot p{color:var(--concrete);font-size:0.92rem;line-height:1.55;max-height:0;overflow:hidden;transition:max-height .3s ease;}
+  .plot:hover p{max-height:120px;}
+  .plot .scale{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--concrete);opacity:0.7;margin-top:10px;display:block;}
+
+  .compass{
+    position:absolute;top:20px;right:20px;width:46px;height:46px;
+    border:1px solid var(--concrete);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--concrete);
+  }
+
+  /* ---------- Process timeline ---------- */
+  .process-wrap{background:var(--navy);color:var(--white);}
+  .process-wrap .plan-head p{color:var(--lines);}
+  .process-wrap .plan-head h2{color:var(--white);}
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .timeline::before{
+    content:"";position:absolute;top:22px;left:0;right:0;height:1px;background:rgba(169,203,224,0.3);
+  }
+  .step{position:relative;padding-top:0;}
+  .step .marker{
+    width:44px;height:44px;border:1px solid var(--orange);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+    color:var(--orange);font-size:0.85rem;background:var(--navy);position:relative;z-index:1;margin-bottom:24px;
+  }
+  .step h3{font-size:1.1rem;margin-bottom:10px;color:var(--white);}
+  .step p{color:var(--lines);font-size:0.9rem;line-height:1.6;max-width:240px;}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(26,26,24,0.12);border:1px solid rgba(26,26,24,0.12);}
+  .stat{background:var(--paper);padding:40px 24px;text-align:left;}
+  .stat .figure{font-family:'Archivo Black',sans-serif;font-size:2.6rem;color:var(--orange);line-height:1;}
+  .stat .label{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--concrete);margin-top:10px;letter-spacing:0.04em;}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .project{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--concrete);}
+  .project img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:grayscale(30%) contrast(1.05);}
+  .project:hover img{transform:scale(1.06);}
+  .project .tag{
+    position:absolute;bottom:0;left:0;right:0;padding:20px;
+    background:linear-gradient(to top, rgba(10,26,46,0.92), transparent);
+    color:var(--white);
+  }
+  .project .tag .mono{font-size:0.68rem;color:var(--orange);letter-spacing:0.08em;display:block;margin-bottom:6px;}
+  .project .tag h3{font-size:1.05rem;}
+
+  /* ---------- Testimonial ---------- */
+  .testimonial{
+    border-left:3px solid var(--orange);padding-left:36px;max-width:760px;margin:0 auto;
+  }
+  .testimonial p{font-size:1.4rem;line-height:1.5;color:var(--charcoal);font-family:'Inter',sans-serif;font-weight:500;margin-bottom:20px;}
+  .testimonial .who{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--concrete);}
+
+  /* ---------- Contact / CTA ---------- */
+  .cta-wrap{background:var(--charcoal);color:var(--white);}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .cta-grid h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:20px;}
+  .cta-grid p{color:#B8B4A9;line-height:1.6;margin-bottom:30px;max-width:420px;}
+  .contact-item{display:flex;gap:14px;margin-bottom:16px;font-size:0.95rem;}
+  .contact-item .k{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:0.75rem;min-width:90px;text-transform:uppercase;letter-spacing:0.06em;padding-top:2px;}
+
+  form{display:flex;flex-direction:column;gap:18px;}
+  .field{display:flex;flex-direction:column;gap:8px;}
+  label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:#B8B4A9;text-transform:uppercase;letter-spacing:0.06em;}
+  input,select,textarea{
+    background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,0.25);
+    color:var(--white);padding:10px 2px;font-family:'Inter',sans-serif;font-size:0.95rem;
+    outline:none;transition:border-color .2s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--orange);}
+  select option{background:var(--charcoal);}
+  textarea{resize:vertical;min-height:70px;}
+  form .btn-primary{align-self:flex-start;margin-top:8px;}
+
+  footer{
+    background:var(--navy-deep);color:var(--lines);padding:34px 5%;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:0.8rem;
+  }
+  footer .mono{color:var(--concrete);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .nav-links,.nav-cta{display:none;}
+    .mobile-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-grid .blueprint-col{order:-1;max-width:340px;margin:0 auto 20px;}
+    .plan-grid{grid-template-columns:1fr;}
+    .timeline{grid-template-columns:1fr;gap:36px;}
+    .timeline::before{display:none;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .projects-grid{grid-template-columns:1fr;}
+    .cta-grid{grid-template-columns:1fr;}
+    section{padding:70px 6%;}
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--orange); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BEDROCK<span>&</span>BEAM</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta">Get a Quote</button>
+  <button class="mobile-toggle">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">General Contracting — Est. 2011</div>
+      <h1>Built on <em>bedrock.</em><br>Framed for the long run.</h1>
+      <p>We plan, permit, and build residential and commercial projects from foundation to final walkthrough — with a site team that shows up when they say they will.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Request a Quote</button>
+        <a href="#projects"><button class="btn-ghost">View Projects</button></a>
+      </div>
+    </div>
+    <div class="blueprint-col">
+      <svg class="blueprint-svg" viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+        <!-- ground line -->
+        <line class="dim" x1="20" y1="300" x2="380" y2="300"/>
+        <!-- building outline -->
+        <path class="draw" d="M60,300 L60,140 L200,80 L340,140 L340,300" />
+        <!-- roof ridge -->
+        <path class="draw draw2" d="M60,140 L340,140" />
+        <!-- door -->
+        <path class="draw draw2" d="M180,300 L180,230 L220,230 L220,300" />
+        <!-- windows -->
+        <path class="draw draw3" d="M90,190 L130,190 L130,230 L90,230 Z" />
+        <path class="draw draw3" d="M270,190 L310,190 L310,230 L270,230 Z" />
+        <!-- dimension lines -->
+        <line class="dim" x1="60" y1="315" x2="340" y2="315"/>
+        <text x="185" y="330">28,000 mm</text>
+        <line class="dim" x1="355" y1="140" x2="355" y2="300"/>
+        <text x="360" y="225" transform="rotate(90 360,225)">9,400 mm</text>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll to explore</div>
+</section>
+
+<div class="dim-divider" style="margin-top:60px;">
+  <span>SHEET 01 / SERVICES</span><div class="line"></div><span>SCALE 1:100</span>
+</div>
+
+<!-- SERVICES / SITE PLAN -->
+<section id="services">
+  <div class="plan-head">
+    <div class="eyebrow mono">What we build</div>
+    <h2>One crew, every trade.</h2>
+    <p>No subcontractor chasing. Our in-house teams cover the full build, plotted out below like a site plan — hover a plot for scope.</p>
+  </div>
+  <div class="site-plan">
+    <div class="compass">N ↑</div>
+    <div class="plan-grid">
+      <div class="plot">
+        <span class="num">PLOT A1</span>
+        <h3>New Builds</h3>
+        <p>Custom residential and light commercial construction, from groundbreak to occupancy permit.</p>
+        <span class="scale">Avg. 6–9 months</span>
+      </div>
+      <div class="plot">
+        <span class="num">PLOT A2</span>
+        <h3>Renovations</h3>
+        <p>Structural additions, kitchen and bath overhauls, load-bearing changes, full guts.</p>
+        <span class="scale">Avg. 4–14 weeks</span>
+      </div>
+      <div class="plot">
+        <span class="num">PLOT A3</span>
+        <h3>Foundations & Groundwork</h3>
+        <p>Excavation, footings, slab, drainage, and site prep engineered for local soil conditions.</p>
+        <span class="scale">Avg. 2–4 weeks</span>
+      </div>
+      <div class="plot">
+        <span class="num">PLOT B1</span>
+        <h3>Roofing & Framing</h3>
+        <p>Structural framing, trusses, and weatherproof roofing systems built to code.</p>
+        <span class="scale">Avg. 1–3 weeks</span>
+      </div>
+      <div class="plot">
+        <span class="num">PLOT B2</span>
+        <h3>Electrical & Plumbing</h3>
+        <p>Licensed rough-in and finish work, coordinated directly with the build schedule.</p>
+        <span class="scale">Avg. 1–2 weeks</span>
+      </div>
+      <div class="plot">
+        <span class="num">PLOT B3</span>
+        <h3>Project Management</h3>
+        <p>One point of contact, weekly site reports, and a schedule you can actually see.</p>
+        <span class="scale">Full build duration</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dim-divider">
+  <span>SHEET 02 / PROCESS</span><div class="line"></div><span>4 PHASES</span>
+</div>
+
+<!-- PROCESS -->
+<section class="process-wrap" id="process">
+  <div class="plan-head">
+    <div class="eyebrow mono">How a build runs</div>
+    <h2>Four phases. No surprises.</h2>
+    <p>The same sequence, every project — so you always know what's next and what it costs.</p>
+  </div>
+  <div class="timeline">
+    <div class="step">
+      <div class="marker">01</div>
+      <h3>Site Survey & Bid</h3>
+      <p>We walk the site, confirm scope, and hand you a fixed, itemized bid within 5 business days.</p>
+    </div>
+    <div class="step">
+      <div class="marker">02</div>
+      <h3>Permits & Planning</h3>
+      <p>We pull permits, finalize drawings, and lock the schedule before a single tool touches ground.</p>
+    </div>
+    <div class="step">
+      <div class="marker">03</div>
+      <h3>Build</h3>
+      <p>Foundation to finish, with weekly photo reports and a direct line to your project lead.</p>
+    </div>
+    <div class="step">
+      <div class="marker">04</div>
+      <h3>Walkthrough & Handover</h3>
+      <p>Final inspection together, punch list closed out, and full documentation handed over.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding-top:0;">
+  <div class="stats">
+    <div class="stat"><div class="figure">210+</div><div class="label mono">Projects completed</div></div>
+    <div class="stat"><div class="figure">98%</div><div class="label mono">On-schedule delivery</div></div>
+    <div class="stat"><div class="figure">14</div><div class="label mono">Years in business</div></div>
+    <div class="stat"><div class="figure">0</div><div class="label mono">Subcontractor markups</div></div>
+  </div>
+</section>
+
+<div class="dim-divider">
+  <span>SHEET 03 / PROJECTS</span><div class="line"></div><span>SELECTED WORK</span>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="plan-head">
+    <div class="eyebrow mono">Recent work</div>
+    <h2>A few builds we're proud of.</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Modern residential build">
+      <div class="tag"><span class="mono">RESIDENTIAL — 2025</span><h3>Ridgeline House</h3></div>
+    </div>
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&q=80" alt="Commercial construction site">
+      <div class="tag"><span class="mono">COMMERCIAL — 2024</span><h3>Harbor View Offices</h3></div>
+    </div>
+    <div class="project">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Home renovation">
+      <div class="tag"><span class="mono">RENOVATION — 2024</span><h3>Elmwood Kitchen Rebuild</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+  <div class="testimonial">
+    <p>"They gave us one number up front and never moved it. The site reports meant we never had to guess what was happening."</p>
+    <div class="who mono">— R. ADEYEMI, HARBOR VIEW OFFICES</div>
+  </div>
+</section>
+
+<div class="dim-divider">
+  <span>SHEET 04 / CONTACT</span><div class="line"></div><span>START A PROJECT</span>
+</div>
+
+<!-- CONTACT -->
+<section class="cta-wrap" id="contact" style="max-width:none;">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="cta-grid">
+      <div>
+        <h2>Let's plan your build.</h2>
+        <p>Tell us what you're working on. We'll get back to you within one business day with next steps.</p>
+        <div class="contact-item"><span class="k">Phone</span><span>+234 801 234 5678</span></div>
+        <div class="contact-item"><span class="k">Email</span><span>[email protected]</span></div>
+        <div class="contact-item"><span class="k">Office</span><span>14 Marina Road, Lagos</span></div>
+        <div class="contact-item"><span class="k">Hours</span><span>Mon–Sat, 8am–6pm</span></div>
+      </div>
+      <form onsubmit="return false;">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="[email protected]">
+        </div>
+        <div class="field">
+          <label for="type">Project type</label>
+          <select id="type">
+            <option>New build</option>
+            <option>Renovation</option>
+            <option>Foundation & groundwork</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Project details</label>
+          <textarea id="details" placeholder="Location, size, and timeline"></textarea>
+        </div>
+        <button class="btn-primary" type="submit">Send Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="mono">© 2026 BEDROCK & BEAM CONSTRUCTION LTD.</div>
+  <div class="mono">LICENSED & INSURED — REG NO. RC 884210</div>
+</footer>
+
+</body>
+</html>
